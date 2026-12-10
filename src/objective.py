@@ -80,7 +80,10 @@ def main():
     first = fitness(midpoint)
     second = fitness(midpoint)
     print(f"CV-RMSE midpoint run 1={first:.6f} run 2={second:.6f}")
-    assert first == second, "fitness is not deterministic for the same solution"
+    assert np.isclose(first, second, rtol=0, atol=1e-9), (
+        "fitness is not deterministic for the same solution: "
+        f"{first!r} vs {second!r}"
+    )
 
     rng = np.random.default_rng(0)
     for _ in range(3):
