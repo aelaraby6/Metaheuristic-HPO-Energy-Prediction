@@ -36,6 +36,11 @@ PR #3) is stacked on `feat/task1-setup-ci-data` (PR #2, Task 1, ready and green)
 - `report/report.md` results/discussion/conclusion are placeholders.
 - PR #3 is a **draft**.
 
+> Coordination note: the campaign may still be running on the original machine.
+> If so, either wait for it to finish and use its `results/` output, or resume
+> from the committed snapshot on a different machine. Do not merge two divergent
+> result sets: the final commit should come from one completed campaign.
+
 ## Environment
 
 Python 3.10+ (CI uses 3.11). From the repository root:
