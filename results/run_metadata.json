@@ -1,0 +1,87 @@
+{
+  "settings": {
+    "n_runs": 10,
+    "epochs": 20,
+    "pop_size": 15,
+    "cv_folds": 3,
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009
+    ],
+    "algorithms": [
+      "FOX",
+      "WaOA",
+      "OOA",
+      "RIME",
+      "CoatiOA"
+    ],
+    "bounds": {
+      "lb": [
+        20,
+        3,
+        2,
+        1,
+        0.3
+      ],
+      "ub": [
+        100,
+        30,
+        20,
+        10,
+        1.0
+      ]
+    }
+  },
+  "dataset": {
+    "path": "data/raw/building_energy.csv",
+    "train_shape": [
+      2400,
+      13
+    ],
+    "test_shape": [
+      600,
+      13
+    ],
+    "n_features": 13,
+    "features": [
+      "hour",
+      "day_of_week",
+      "month",
+      "outdoor_temp",
+      "humidity",
+      "solar_radiation",
+      "wind_speed",
+      "is_weekend",
+      "occupancy",
+      "building_area",
+      "insulation_level",
+      "hvac_setpoint",
+      "lighting_load"
+    ]
+  },
+  "environment": {
+    "python": "3.11.15",
+    "platform": "Linux-6.12.118+deb13-amd64-x86_64-with-glibc2.41",
+    "processor": "",
+    "packages": {
+      "mealpy": "3.0.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.16.3",
+      "pandas": "3.0.6",
+      "numpy": "1.26.0",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "started_at": "2026-12-10T15:29:24+00:00",
+  "updated_at": "2026-12-10T16:51:23+00:00",
+  "completed_runs": 14,
+  "total_runs": 50
+}
