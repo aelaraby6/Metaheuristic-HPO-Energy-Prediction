@@ -35,11 +35,8 @@ PR #3) is stacked on `feat/task1-setup-ci-data` (PR #2, Task 1, ready and green)
   produced by the evaluation step).
 - `report/report.md` results/discussion/conclusion are placeholders.
 - PR #3 is a **draft**.
-
-> Coordination note: the campaign may still be running on the original machine.
-> If so, either wait for it to finish and use its `results/` output, or resume
-> from the committed snapshot on a different machine. Do not merge two divergent
-> result sets: the final commit should come from one completed campaign.
+- The campaign was stopped at **15/50 completed runs** to hand off (FOX 10/10,
+  WaOA 5/10). Resume from the committed snapshot — finished runs are skipped.
 
 ## Environment
 
