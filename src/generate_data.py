@@ -1,6 +1,11 @@
 """Generate a synthetic Smart-Building Energy Consumption dataset (regression)."""
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = ROOT / "data" / "raw"
 
 
 def generate(n=3000, seed=42):
@@ -41,8 +46,9 @@ def generate(n=3000, seed=42):
 
 
 if __name__ == "__main__":
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
     df = generate()
-    df.to_csv("building_energy.csv", index=False)
-    df.to_excel("building_energy.xlsx", index=False)
+    df.to_csv(RAW_DIR / "building_energy.csv", index=False)
+    df.to_excel(RAW_DIR / "building_energy.xlsx", index=False)
     print(df.shape)
     print(df.describe().T[["mean", "std", "min", "max"]])
