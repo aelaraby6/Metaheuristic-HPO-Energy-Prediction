@@ -1,0 +1,57 @@
+{
+  "CoatiOA": {
+    "final_fitness": 36.83756908976458,
+    "seed": 1001,
+    "hyperparameters": {
+      "n_estimators": 47,
+      "max_depth": 18,
+      "min_samples_split": 8,
+      "min_samples_leaf": 3,
+      "max_features": 0.961523440337523
+    }
+  },
+  "FOX": {
+    "final_fitness": 36.95466214058317,
+    "seed": 1001,
+    "hyperparameters": {
+      "n_estimators": 50,
+      "max_depth": 12,
+      "min_samples_split": 3,
+      "min_samples_leaf": 4,
+      "max_features": 0.9844507872668105
+    }
+  },
+  "OOA": {
+    "final_fitness": 36.95466214058317,
+    "seed": 1001,
+    "hyperparameters": {
+      "n_estimators": 50,
+      "max_depth": 12,
+      "min_samples_split": 3,
+      "min_samples_leaf": 4,
+      "max_features": 0.9844507872668105
+    }
+  },
+  "RIME": {
+    "final_fitness": 36.131675304443114,
+    "seed": 1001,
+    "hyperparameters": {
+      "n_estimators": 50,
+      "max_depth": 12,
+      "min_samples_split": 2,
+      "min_samples_leaf": 2,
+      "max_features": 0.9844507872668105
+    }
+  },
+  "WaOA": {
+    "final_fitness": 36.95466214058317,
+    "seed": 1001,
+    "hyperparameters": {
+      "n_estimators": 50,
+      "max_depth": 12,
+      "min_samples_split": 3,
+      "min_samples_leaf": 4,
+      "max_features": 0.9844507872668105
+    }
+  }
+}
