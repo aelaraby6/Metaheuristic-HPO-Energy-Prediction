@@ -1,0 +1,2 @@
+algorithm,seed,eval_budget,actual_evals,final_fitness,runtime_sec,n_estimators,max_depth,min_samples_split,min_samples_leaf,max_features
+FOX,1000,600,600,40.8833118233158,96.66553890000796,62,19,10,3,0.6701313179340368

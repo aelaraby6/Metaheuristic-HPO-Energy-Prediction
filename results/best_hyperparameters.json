@@ -1,0 +1,13 @@
+{
+  "FOX": {
+    "final_fitness": 40.8833118233158,
+    "seed": 1000,
+    "hyperparameters": {
+      "n_estimators": 62,
+      "max_depth": 19,
+      "min_samples_split": 10,
+      "min_samples_leaf": 3,
+      "max_features": 0.6701313179340368
+    }
+  }
+}
