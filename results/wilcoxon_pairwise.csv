@@ -1,0 +1,11 @@
+A,B,p_value,p_bonferroni,significant_0_05,better,significant_bonferroni,statistic
+FOX,WaOA,0.0625,0.625,False,WaOA,False,0.0
+FOX,OOA,0.3125,1.0,False,OOA,False,3.0
+FOX,RIME,0.0625,0.625,False,RIME,False,0.0
+FOX,CoatiOA,0.0625,0.625,False,CoatiOA,False,0.0
+WaOA,OOA,0.3125,1.0,False,WaOA,False,3.0
+WaOA,RIME,0.4375,1.0,False,RIME,False,4.0
+WaOA,CoatiOA,0.3125,1.0,False,CoatiOA,False,3.0
+OOA,RIME,0.0625,0.625,False,RIME,False,0.0
+OOA,CoatiOA,0.0625,0.625,False,CoatiOA,False,0.0
+RIME,CoatiOA,1.0,1.0,False,CoatiOA,False,7.0

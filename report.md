@@ -1,10 +1,8 @@
 # Metaheuristic HPO for Smart-Building Energy Prediction: Final Report
 
-> **Preview only:** this report was generated from the `quick` run (3 runs, 40 evaluations). Re-run the notebook with `RUN_MODE=full` before submission so every number matches the full campaign.
-
 ## Abstract
 
-This report compares five 2023 metaheuristic algorithms (FOX, WaOA, OOA, RIME, and CoatiOA) from the Mealpy library for tuning a Random Forest regressor on synthetic smart-building energy consumption data. All algorithms share the same data split, search space, training-only cross-validation objective, 3 seeds, and a budget of 40 fitness evaluations. RIME achieved the best average CV-RMSE (36.3172), 1.2905 worse than the default Random Forest (35.0268). On the held-out test set the default Random Forest remained best (RMSE 27.2445, MAE 18.0236, R2 0.9723); the best tuned model (RIME) reached RMSE 27.8304. After Bonferroni correction, 0 of 10 pairwise differences were statistically significant at alpha = 0.05.
+This report compares five 2023 metaheuristic algorithms (FOX, WaOA, OOA, RIME, and CoatiOA) from the Mealpy library for tuning a Random Forest regressor on synthetic smart-building energy consumption data. All algorithms share the same data split, search space, training-only cross-validation objective, 5 seeds, and a budget of 100 fitness evaluations. CoatiOA achieved the best average CV-RMSE (38.9525), 1.3122 worse than the default Random Forest (37.6403). On the held-out test set the default Random Forest remained best (RMSE 27.0996, MAE 17.9590, R2 0.9726); the best tuned model (RIME) reached RMSE 27.6818. After Bonferroni correction, 0 of 10 pairwise differences were statistically significant at alpha = 0.05.
 
 ## 1. Introduction and Motivation
 
@@ -44,23 +42,23 @@ Because multi-phase algorithms (such as WaOA, OOA, and CoatiOA) perform more tha
 
 ## 5. Evaluation Methodology
 
-The Random Forest is tuned over five hyperparameters: n_estimators (20-100), max_depth (3-30), min_samples_split (2-20), min_samples_leaf (1-10), and max_features (0.3-1.0). Fitness is the mean 3-fold cross-validated RMSE on the training split only; the test split is never used during optimization. Each algorithm runs for 3 seeds with an exact budget of 40 fitness evaluations, and the best solution per algorithm is the run with the lowest final fitness. The comparison uses: (i) Best, Average, Worst, and sample standard deviation of final fitness with ranking by average; (ii) mean best-so-far convergence curves against evaluation count; (iii) a boxplot of final fitness per algorithm; (iv) two-sided paired Wilcoxon signed-rank tests on all 10 algorithm pairs with raw and Bonferroni-corrected p-values at alpha = 0.05; and (v) a single generalization check that refits each algorithm's best hyperparameters on the full training split and scores the untouched test set with RMSE, MAE, and R2.
+The Random Forest is tuned over five hyperparameters: n_estimators (20-100), max_depth (3-30), min_samples_split (2-20), min_samples_leaf (1-10), and max_features (0.3-1.0). Fitness is the mean 3-fold cross-validated RMSE on the training split only; the test split is never used during optimization. Each algorithm runs for 5 seeds with an exact budget of 100 fitness evaluations, and the best solution per algorithm is the run with the lowest final fitness. The comparison uses: (i) Best, Average, Worst, and sample standard deviation of final fitness with ranking by average; (ii) mean best-so-far convergence curves against evaluation count; (iii) a boxplot of final fitness per algorithm; (iv) two-sided paired Wilcoxon signed-rank tests on all 10 algorithm pairs with raw and Bonferroni-corrected p-values at alpha = 0.05; and (v) a single generalization check that refits each algorithm's best hyperparameters on the full training split and scores the untouched test set with RMSE, MAE, and R2.
 
 ## 6. Results
 
 ### 6.1 Fitness statistics
 
-Table 1. Final CV-RMSE over 3 runs (lower is better).
+Table 1. Final CV-RMSE over 5 runs (lower is better).
 
 | Rank | Algorithm | Best | Average | Worst | Std |
 |---|---|---|---|---|---|
-| 1 | RIME | 36.1317 | 36.3172 | 36.5162 | 0.1926 |
-| 2 | OOA | 36.9547 | 38.6291 | 40.6282 | 1.8582 |
-| 3 | CoatiOA | 36.8376 | 38.8355 | 40.2060 | 1.7697 |
-| 4 | WaOA | 36.9547 | 39.1076 | 40.1886 | 1.8645 |
-| 5 | FOX | 36.9547 | 39.3563 | 40.8833 | 2.1053 |
+| 1 | CoatiOA | 37.5778 | 38.9525 | 41.0718 | 1.5306 |
+| 2 | RIME | 37.4987 | 39.0233 | 40.9403 | 1.7439 |
+| 3 | WaOA | 38.1676 | 40.0493 | 42.7058 | 1.9135 |
+| 4 | OOA | 39.4719 | 41.1856 | 43.1145 | 1.6338 |
+| 5 | FOX | 39.7229 | 42.1867 | 44.2983 | 2.0401 |
 
-The default Random Forest has a CV-RMSE of 35.0268 on the same folds. The rank-1 average (RIME, 36.3172) is 1.2905 worse than this baseline.
+The default Random Forest has a CV-RMSE of 37.6403 on the same folds. The rank-1 average (CoatiOA, 38.9525) is 1.3122 worse than this baseline.
 
 ### 6.2 Best hyperparameters
 
@@ -68,23 +66,23 @@ Table 2. Best hyperparameters per algorithm, selected by training-only CV-RMSE.
 
 | Algorithm | CV-RMSE | n_estimators | max_depth | min_samples_split | min_samples_leaf | max_features |
 |---|---|---|---|---|---|---|
-| RIME | 36.1317 | 50 | 12 | 2 | 2 | 0.9845 |
-| CoatiOA | 36.8376 | 47 | 18 | 8 | 3 | 0.9615 |
-| FOX | 36.9547 | 50 | 12 | 3 | 4 | 0.9845 |
-| WaOA | 36.9547 | 50 | 12 | 3 | 4 | 0.9845 |
-| OOA | 36.9547 | 50 | 12 | 3 | 4 | 0.9845 |
+| RIME | 37.4987 | 90 | 21 | 3 | 1 | 0.8602 |
+| CoatiOA | 37.5778 | 100 | 29 | 2 | 1 | 0.9108 |
+| WaOA | 38.1676 | 72 | 16 | 2 | 1 | 0.7733 |
+| OOA | 39.4719 | 47 | 11 | 4 | 4 | 0.9577 |
+| FOX | 39.7229 | 50 | 12 | 3 | 4 | 0.9845 |
 
 ### 6.3 Convergence
 
-![Mean convergence curves](report/figures/convergence_quick.png)
+![Mean convergence curves](report/figures/convergence.png)
 
-Figure 1. Mean best-so-far CV-RMSE against the number of fitness evaluations. RIME reaches the lowest final mean fitness (36.3172). RIME improves the most after the initial population (gain = 3.0391); a gain near 0 means the optimizer added little beyond its random start. Curves never increase because they track the best-so-far value.
+Figure 1. Mean best-so-far CV-RMSE against the number of fitness evaluations. CoatiOA reaches the lowest final mean fitness (38.9525). CoatiOA improves the most after the initial population (gain = 3.3580); a gain near 0 means the optimizer added little beyond its random start. Curves never increase because they track the best-so-far value.
 
 ### 6.4 Distribution of final fitness
 
-![Distribution of final fitness](report/figures/boxplot_quick.png)
+![Distribution of final fitness](report/figures/boxplot.png)
 
-Figure 2. Final CV-RMSE per algorithm over 3 runs. RIME is the most stable (smallest Std = 0.1926); FOX has the widest spread (Std = 2.1053). Green triangles mark the mean and dots are individual runs.
+Figure 2. Final CV-RMSE per algorithm over 5 runs. CoatiOA is the most stable (smallest Std = 1.5306); FOX has the widest spread (Std = 2.0401). Green triangles mark the mean and dots are individual runs.
 
 ### 6.5 Wilcoxon signed-rank test
 
@@ -92,25 +90,25 @@ Table 3. Pairwise paired Wilcoxon test (alpha = 0.05).
 
 | A | B | p_value | p_bonferroni | Significant (raw) | Significant (Bonferroni) | better |
 |---|---|---|---|---|---|---|
-| FOX | WaOA | 0.5000 | 1.0000 | No | No | WaOA |
-| FOX | OOA | 0.5000 | 1.0000 | No | No | OOA |
-| FOX | RIME | 0.2500 | 1.0000 | No | No | RIME |
-| FOX | CoatiOA | 0.2500 | 1.0000 | No | No | CoatiOA |
-| WaOA | OOA | 1.0000 | 1.0000 | No | No | OOA |
-| WaOA | RIME | 0.2500 | 1.0000 | No | No | RIME |
-| WaOA | CoatiOA | 0.5000 | 1.0000 | No | No | CoatiOA |
-| OOA | RIME | 0.2500 | 1.0000 | No | No | RIME |
-| OOA | CoatiOA | 1.0000 | 1.0000 | No | No | OOA |
-| RIME | CoatiOA | 0.2500 | 1.0000 | No | No | RIME |
+| FOX | WaOA | 0.0625 | 0.6250 | No | No | WaOA |
+| FOX | OOA | 0.3125 | 1.0000 | No | No | OOA |
+| FOX | RIME | 0.0625 | 0.6250 | No | No | RIME |
+| FOX | CoatiOA | 0.0625 | 0.6250 | No | No | CoatiOA |
+| WaOA | OOA | 0.3125 | 1.0000 | No | No | WaOA |
+| WaOA | RIME | 0.4375 | 1.0000 | No | No | RIME |
+| WaOA | CoatiOA | 0.3125 | 1.0000 | No | No | CoatiOA |
+| OOA | RIME | 0.0625 | 0.6250 | No | No | RIME |
+| OOA | CoatiOA | 0.0625 | 0.6250 | No | No | CoatiOA |
+| RIME | CoatiOA | 1.0000 | 1.0000 | No | No | CoatiOA |
 
-Table 4. Rank-1 algorithm (RIME) against each other algorithm (`+` significantly better, `=` no significant difference, `-` significantly worse, using raw p-values).
+Table 4. Rank-1 algorithm (CoatiOA) against each other algorithm (`+` significantly better, `=` no significant difference, `-` significantly worse, using raw p-values).
 
-| Algorithm | vs RIME | p_value | p_bonferroni |
+| Algorithm | vs CoatiOA | p_value | p_bonferroni |
 |---|---|---|---|
-| OOA | = | 0.2500 | 1.0000 |
-| CoatiOA | = | 0.2500 | 1.0000 |
-| WaOA | = | 0.2500 | 1.0000 |
-| FOX | = | 0.2500 | 1.0000 |
+| RIME | = | 1.0000 | 1.0000 |
+| WaOA | = | 0.3125 | 1.0000 |
+| OOA | = | 0.0625 | 0.6250 |
+| FOX | = | 0.0625 | 0.6250 |
 
 0/10 pairs are significant at alpha = 0.05 (raw) and 0/10 after Bonferroni correction.
 
@@ -120,34 +118,34 @@ Table 5. Generalization of each algorithm's best hyperparameters on the untouche
 
 | Rank | Model | Test RMSE | Test MAE | Test R2 | Best CV-RMSE | RMSE gain vs default (%) |
 |---|---|---|---|---|---|---|
-| 1 | Default RF | 27.2445 | 18.0236 | 0.9723 | 35.0268 | 0.0000 |
-| 2 | RIME | 27.8304 | 18.2434 | 0.9711 | 36.1317 | -2.1506 |
-| 3 | CoatiOA | 29.9893 | 19.2744 | 0.9664 | 36.8376 | -10.0746 |
-| 4 | OOA | 30.3538 | 19.7707 | 0.9656 | 36.9547 | -11.4124 |
-| 4 | FOX | 30.3538 | 19.7707 | 0.9656 | 36.9547 | -11.4124 |
-| 4 | WaOA | 30.3538 | 19.7707 | 0.9656 | 36.9547 | -11.4124 |
+| 1 | Default RF | 27.0996 | 17.9590 | 0.9726 | 37.6403 | 0.0000 |
+| 2 | RIME | 27.6818 | 18.4002 | 0.9714 | 37.4987 | -2.1484 |
+| 3 | WaOA | 28.0944 | 18.5793 | 0.9705 | 38.1676 | -3.6710 |
+| 4 | CoatiOA | 28.1370 | 18.4153 | 0.9704 | 37.5778 | -3.8283 |
+| 5 | FOX | 30.3401 | 19.7610 | 0.9656 | 39.7229 | -11.9579 |
+| 6 | OOA | 30.6303 | 19.8787 | 0.9650 | 39.4719 | -13.0287 |
 
-The default Random Forest achieves the lowest test RMSE (27.2445; MAE 18.0236, R2 0.9723), so none of the tuned models improves generalization on this split. The best tuned model is RIME (RMSE 27.8304), 0.5859 (2.15%) worse than the default. The training-only CV ranking in Section 3 places RIME first.
+The default Random Forest achieves the lowest test RMSE (27.0996; MAE 17.9590, R2 0.9726), so none of the tuned models improves generalization on this split. The best tuned model is RIME (RMSE 27.6818), 0.5822 (2.15%) worse than the default. The training-only CV ranking in Section 3 places CoatiOA first.
 
 ## 7. Discussion
 
-**Best algorithm.** RIME ranks first on the training-only CV objective with a mean final CV-RMSE of 36.3172 (best run 36.1317, Std 0.1926). The complete CV ranking is RIME (36.3172), OOA (38.6291), CoatiOA (38.8355), WaOA (39.1076), FOX (39.3563). On the held-out test set the default Random Forest has the lowest RMSE (27.2445), so none of the tuned models generalizes better; the CV ranking remains the model-selection signal, but the test result shows that the tuning gain did not transfer to this split.
+**Best algorithm.** CoatiOA ranks first on the training-only CV objective with a mean final CV-RMSE of 38.9525 (best run 37.5778, Std 1.5306). The complete CV ranking is CoatiOA (38.9525), RIME (39.0233), WaOA (40.0493), OOA (41.1856), FOX (42.1867). On the held-out test set the default Random Forest has the lowest RMSE (27.0996), so none of the tuned models generalizes better; the CV ranking remains the model-selection signal, but the test result shows that the tuning gain did not transfer to this split.
 
-**Solution quality.** The best average CV-RMSE (36.3172) is 1.2905 worse than the default Random Forest (35.0268), a relative difference of 3.68%. The spread between the best and worst algorithm averages is 3.0391 (8.37% of the best average), and RIME leads the runner-up by 2.3119. On the test set, the best tuned model (RIME) reaches RMSE 27.8304, which is 0.5859 (2.15%) worse than the default RF.
+**Solution quality.** The best average CV-RMSE (38.9525) is 1.3122 worse than the default Random Forest (37.6403), a relative difference of 3.49%. The spread between the best and worst algorithm averages is 3.2343 (8.30% of the best average), and CoatiOA leads the runner-up by 0.0708. On the test set, the best tuned model (RIME) reaches RMSE 27.6818, which is 0.5822 (2.15%) worse than the default RF.
 
-**Stability.** RIME is the most stable across seeds (Std 0.1926), while FOX has the widest spread (Std 2.1053). RIME is therefore both the best-ranked and the most stable algorithm.
+**Stability.** CoatiOA is the most stable across seeds (Std 1.5306), while FOX has the widest spread (Std 2.0401). CoatiOA is therefore both the best-ranked and the most stable algorithm.
 
-**Convergence.** Most progress happens early: at 25% of the 40-evaluation budget, the mean best-so-far CV-RMSE already lies between 39.3563 and 39.3563, and the final mean curves lie between 36.3172 and 39.3563. RIME improves the most after the initial population (gain 3.0391). Because the curves record best-so-far fitness they never increase; flat tails mean the remaining budget mostly re-confirmed a plateau rather than finding a better model, which is expected with integer-rounded hyperparameters and a fixed CV split.
+**Convergence.** Most progress happens early: at 25% of the 100-evaluation budget, the mean best-so-far CV-RMSE already lies between 40.6593 and 42.3105, and the final mean curves lie between 38.9525 and 42.1867. CoatiOA improves the most after the initial population (gain 3.3580). Because the curves record best-so-far fitness they never increase; flat tails mean the remaining budget mostly re-confirmed a plateau rather than finding a better model, which is expected with integer-rounded hyperparameters and a fixed CV split.
 
-**Statistical significance.** 0 of 10 pairwise differences survive Bonferroni correction (raw p < 0.05: 0 pairs), so the ranking is descriptive rather than conclusive. Against RIME, the raw paired tests give 0 '+' (significantly better), 4 '=' (no significant difference) and 0 '-' (significantly worse). The best algorithm is not clearly separated from every competitor, so the practical choice may also consider stability and runtime.
+**Statistical significance.** 0 of 10 pairwise differences survive Bonferroni correction (raw p < 0.05: 0 pairs), so the ranking is descriptive rather than conclusive. Against CoatiOA, the raw paired tests give 0 '+' (significantly better), 4 '=' (no significant difference) and 0 '-' (significantly worse). The best algorithm is not clearly separated from every competitor, so the practical choice may also consider stability and runtime.
 
-**Why RIME performed best.** RIME mixes soft-rime global movement with a hard-rime puncture mechanism and greedy replacement, which favours fast convergence and low run-to-run variance. This mix matters here because the fitness landscape is flat in large regions: integer rounding of four hyperparameters plus a fixed 3-fold split make many distinct solutions decode to the same Random Forest, so an optimizer must both explore different plateaus and refine the best one it has found. The identical decoded hyperparameters found by FOX = WaOA = OOA confirm how easily different search strategies collapse onto the same model.
+**Why CoatiOA performed best.** CoatiOA alternates cooperative iguana hunting with predator-escape updates, maintaining diversity through two distinct exploration and exploitation phases. This mix matters here because the fitness landscape is flat in large regions: integer rounding of four hyperparameters plus a fixed 3-fold split make many distinct solutions decode to the same Random Forest, so an optimizer must both explore different plateaus and refine the best one it has found.
 
-**Practical impact.** The default Random Forest is a strong baseline for this dataset: its configuration (100 trees, unlimited depth, max_features=1.0) sits at the edge of the search space, so a metaheuristic must spend part of its budget to rediscover it. The mean runtime per run was FOX 3.9s, CoatiOA 8.4s, RIME 8.4s, WaOA 9.7s, OOA 10.6s. Tuning is therefore only worthwhile if the CV gain is large enough to justify the extra optimization cost and the risk of overfitting the validation folds.
+**Practical impact.** The default Random Forest is a strong baseline for this dataset: its configuration (100 trees, unlimited depth, max_features=1.0) sits at the edge of the search space, so a metaheuristic must spend part of its budget to rediscover it. The mean runtime per run was FOX 8.3s, CoatiOA 12.5s, WaOA 15.9s, RIME 16.0s, OOA 17.4s. Tuning is therefore only worthwhile if the CV gain is large enough to justify the extra optimization cost and the risk of overfitting the validation folds.
 
 ## 8. Conclusion
 
-This study compared five 2023 metaheuristic algorithms under an identical training-only CV objective, search space, seed set, and evaluation budget. RIME obtained the best average CV-RMSE (36.3172), while Default RF achieved the best test RMSE (27.2445). Differences among algorithms were not statistically significant after Bonferroni correction. The default Random Forest remains a strong reference (test RMSE 27.2445), showing that the benefit of metaheuristic tuning depends on the model, budget, and search-space design.
+This study compared five 2023 metaheuristic algorithms under an identical training-only CV objective, search space, seed set, and evaluation budget. CoatiOA obtained the best average CV-RMSE (38.9525), while Default RF achieved the best test RMSE (27.0996). Differences among algorithms were not statistically significant after Bonferroni correction. The default Random Forest remains a strong reference (test RMSE 27.0996), showing that the benefit of metaheuristic tuning depends on the model, budget, and search-space design.
 
 ## 9. Limitations and Future Work
 
@@ -156,7 +154,7 @@ This study compared five 2023 metaheuristic algorithms under an identical traini
 - The dataset is synthetic, so absolute errors and rankings may not transfer to real buildings.
 - Only one model family (Random Forest) and one train/test split are studied.
 - All metaheuristics use default algorithm parameters; tuning the optimizers themselves could change the ranking.
-- The budget is limited to 40 fitness evaluations per run, which is small for a 5-dimensional mixed-integer space.
+- The budget is limited to 100 fitness evaluations per run, which is small for a 5-dimensional mixed-integer space.
 - Integer rounding and a fixed 3-fold CV split create plateaus and make many solutions equivalent.
 
 **Future work**
